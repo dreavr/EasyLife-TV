@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1280, initial-scale=1.0" />
+  <title>EasyLife TV — Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app" class="stage">
+
+    <section id="screen-welcome" class="screen active" data-screen="welcome">
+      <div class="welcome-wrap">
+        <h1 class="brand">EasyLife TV</h1>
+        <p class="tagline">Smart and simple living for everyone.</p>
+
+        <div class="cta-row">
+          <button id="btn-get-started"
+                  class="btn btn-primary"
+                  data-focusable
+                  data-role="action"
+                  data-action="goto-home"
+                  data-row="0" data-col="0">
+            Get Started
+          </button>
+
+          <button class="btn btn-link"
+                  data-focusable
+                  data-role="action"
+                  data-action="goto-settings"
+                  data-row="1" data-col="0">
+            Settings
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-home" class="screen" data-screen="home" aria-hidden="true">
+      <header class="topbar">
+        <div class="logo-mark">EasyLife TV</div>
+        <div class="clock" id="clock">12:45 PM</div>
+      </header>
+
+      <div class="cards one-row" role="list" data-grid-cols="4">
+        <button class="card" role="listitem"
+                data-focusable
+                data-role="nav"
+                data-action="goto-reminders"
+                data-row="0" data-col="0">
+          <div class="card-ico">🧠</div>
+          <div class="card-title">Reminders</div>
+        </button>
+
+        <button class="card" role="listitem"
+                data-focusable
+                data-role="nav"
+                data-action="show-apps"
+                data-row="0" data-col="1">
+          <div class="card-ico">◻️</div>
+          <div class="card-title">Apps</div>
+        </button>
+
+        <button class="card" role="listitem"
+                data-focusable
+                data-role="nav"
+                data-action="goto-settings"
+                data-row="0" data-col="2">
+          <div class="card-ico">⚙️</div>
+          <div class="card-title">Settings</div>
+        </button>
+
+        <button class="card" role="listitem"
+                data-focusable
+                data-role="nav"
+                data-action="show-profile"
+                data-row="0" data-col="3">
+          <div class="card-ico">👤</div>
+          <div class="card-title">Profile</div>
+        </button>
+      </div>
+
+      <footer class="bottombar">
+        <div class="hint">
+          ⬆⬇⬅➡ Move • Enter/Space = OK • Esc/Backspace = Back • H = Home • R = Reminders • S = Settings • 1–4 select
+        </div>
+        <div class="ver">v1.0.1</div>
+      </footer>
+    </section>
+
+    <section id="screen-reminders" class="screen" data-screen="reminders" aria-hidden="true">
+      <header class="subbar">
+        <h2>Reminders</h2>
+        <button class="btn btn-small"
+                data-focusable
+                data-role="action"
+                data-action="goto-home"
+                data-row="-1" data-col="0">
+          ⟵ Home
+        </button>
+      </header>
+
+      <div class="reminders-wrap">
+        <div class="reminder-card" data-focusable data-row="0" data-col="0">
+          <h3>📅 Meeting with team</h3>
+          <p>Today · 2:00 PM</p>
+        </div>
+
+        <div class="reminder-card" data-focusable data-row="1" data-col="0">
+          <h3>🛒 Grocery List</h3>
+          <p>Buy milk, bread, and fruit</p>
+        </div>
+
+        <div class="reminder-card" data-focusable data-row="2" data-col="0">
+          <h3>💪 Workout</h3>
+          <p>Tomorrow · 6:30 AM</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-settings" class="screen" data-screen="settings" aria-hidden="true">
+      <header class="subbar">
+        <h2>Settings</h2>
+        <button class="btn btn-small"
+                data-focusable
+                data-role="action"
+                data-action="goto-home"
+                data-row="0" data-col="0">
+          ⟵ Home
+        </button>
+      </header>
+
+      <div class="settings-wrap">
+        <div class="setting-item">
+          <span>Brightness</span>
+          <button class="btn btn-small" data-focusable data-row="1" data-col="0">-</button>
+          <button class="btn btn-small" data-focusable data-row="1" data-col="1">+</button>
+        </div>
+
+        <div class="setting-item">
+          <span>Volume</span>
+          <button class="btn btn-small" data-focusable data-row="2" data-col="0">-</button>
+          <button class="btn btn-small" data-focusable data-row="2" data-col="1">+</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+:root{
+    --bg:#0f1720;
+    --panel:#16232b;
+    --panel-2:#1b2c35;
+    --text:#e6f1f5;
+    --muted:#b8c6cc;
+    --brand:#1dd4b5;
+    --focus:#31ffd9;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background: radial-gradient(1200px 600px at 50% 0%, #0c1a22 0%, #0b1216 50%, #0a0f13 100%);
+    color:var(--text);
+    font-family: ui-sans-serif, system-ui, Inter, Arial;
+  }
+  
+  .stage{
+    width:1280px; height:720px;
+    margin:0 auto;
+    position:relative;
+    background: linear-gradient(180deg,#0e232c 0%, #10303a 60%, #113842 100%);
+    border-radius:12px; overflow:hidden; box-shadow: var(--shadow);
+  }
+  
+  /* Pantallas */
+  .screen{ position:absolute; inset:0; padding:32px; display:none; }
+  .screen.active{ display:block; }
+  
+  /* Welcome */
+  .welcome-wrap{
+    width:100%; height:100%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
+  }
+  .brand{ font-size:56px; letter-spacing:.5px; margin:0; }
+  .tagline{ color:var(--muted); margin:0 0 12px 0; }
+  .cta-row{ display:flex; flex-direction:column; gap:14px; align-items:center; }
+  
+  /* Botones */
+  .btn{
+    padding:14px 24px; font-weight:700; border-radius:10px; border:none;
+    background:var(--panel-2); color:var(--text); cursor:pointer;
+  }
+  .btn:hover{ filter:brightness(1.05); }
+  .btn-primary{ background:var(--brand); color:#0a171a; }
+  .btn-link{ background:transparent; color:var(--text); text-decoration:underline; }
+  .btn-small{ padding:8px 12px; font-weight:600; border-radius:8px; }
+  
+  /* Home */
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    background:rgba(0,0,0,.25); border-radius:12px; padding:16px 20px;
+  }
+  .logo-mark{ font-weight:800; color:#7ef5e3; letter-spacing:.3px; }
+  .clock{ color:#e7f7fb; opacity:.9; }
+  
+  .cards{ margin:28px 16px; display:grid; gap:22px; }
+  .cards.one-row{ grid-template-columns: repeat(4, 1fr); }
+  
+  .card{
+    background:var(--panel); border-radius:20px; padding:28px 12px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+    min-height:150px; border:1px solid rgba(255,255,255,.04);
+    transition: transform .12s ease, box-shadow .12s ease, outline .12s ease;
+  }
+  .card-ico{ font-size:46px; }
+  .card-title{ font-size:18px; color:#cfe7ee; }
+  
+  /* Bottom */
+  .bottombar{
+    position:absolute; left:0; right:0; bottom:0;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:10px 18px; color:#a8c1c9; font-size:14px; background:rgba(0,0,0,.18);
+  }
+  
+  /* Subbar */
+  .subbar{ display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+  
+  /* Reminders */
+  .reminders-wrap{ display:flex; flex-direction:column; gap:18px; }
+  .reminder-card{
+    background:var(--panel); border-radius:14px; padding:16px 20px;
+    border:1px solid rgba(255,255,255,.1);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .reminder-card h3{ margin:0 0 6px 0; font-size:20px; color:#cfe7ee; }
+  .reminder-card p{ margin:0; color:#a8c1c9; font-size:16px; }
+  
+  /* Settings placeholder */
+  .settings-wrap{ display:flex; flex-direction:column; gap:18px; margin-top:8px; }
+  .setting-item{
+    display:grid; grid-template-columns: 1fr auto auto; gap:12px;
+    background:var(--panel); border-radius:14px; padding:14px;
+  }
+  
+  /* Estado de foco global */
+  [data-focusable]{ outline:0; }
+  [data-focusable].is-focus{
+    transform: scale(1.04);
+    box-shadow: 0 0 0 3px rgba(49,255,217,.6), 0 10px 28px rgba(0,0,0,.45);
+  }
+  
